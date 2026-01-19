@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>References Playground</title>
+
+  <link rel="stylesheet" href="./nav.css" />
+  <link rel="stylesheet" href="./references.css" />
+</head>
+
+<body>
+  <nav class="appNav">
+    <div class="appNav__inner">
+      <div class="appNav__bar">
+        <div class="appNav__brand">
+          <span class="appNav__dot" aria-hidden="true"></span>
+          <span class="appNav__title">Chat Reply Playground</span>
+        </div>
+
+        <div class="appNav__links" role="navigation" aria-label="Playgrounds">
+          <a class="appNav__link" href="/thinking/thinking.html">Thinking</a>
+          <a class="appNav__link" href="/references/index.html">References</a>
+          <a class="appNav__link" href="/attachmnts/index.html">Attachments</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+  <script src="./nav.js"></script>
+
+  <main class="wrap">
+    <header class="top">
+      <h1>Chat references UI</h1>
+      <p>Explore UX patterns for sources, citations, and links in AI chat.</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <button class="btn" id="loadDemo" type="button">Load demo message</button>
+        <button class="btn btn-ghost" id="clear" type="button">Clear</button>
+
+        <label class="label-inline">
+          Layout
+          <select id="layout">
+            <option value="inline">Inline citation badges + list</option>
+            <option value="chips">Link chips</option>
+            <option value="hover">Hover preview cards</option>
+            <option value="collapse">Collapsible references</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="chat">
+        <div class="bubble bubble--assistant" id="bubble">
+          <div class="msg" id="msg">
+            Click “Load demo message” to test references UI.
+          </div>
+
+          <div class="references references--list" id="refList" hidden></div>
+
+          <div class="refChips" id="refChips" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="refPopover" id="popover" aria-hidden="true">
+    <div class="refPopover__card">
+      <div class="refPopover__title" id="popTitle">Title</div>
+      <div class="refPopover__meta" id="popMeta">domain.com • type</div>
+      <div class="refPopover__desc" id="popDesc">Description</div>
+      <div class="refPopover__actions">
+        <a class="popBtn" id="popOpen" href="#" target="_blank" rel="noopener">Open</a>
+        <button class="popBtn popBtn--ghost" id="popCopy" type="button">Copy link</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-hidden="true"></div>
+
+  <script src="./nav.js"></script>
+  <script src="./references.js"></script>
+</body>
+</html>

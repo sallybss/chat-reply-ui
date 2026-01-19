@@ -1,0 +1,115 @@
+:root{
+    --nav-bg: rgba(17,19,26,.72);
+    --nav-border: rgba(232,234,242,.14);
+    --nav-text: rgba(232,234,242,.78);
+    --nav-text-strong: rgba(232,234,242,.95);
+    --nav-hover: rgba(255,255,255,.06);
+    --nav-focus: rgba(91,119,255,.55);
+  }
+  
+  .appNav{
+    position: sticky;
+    top: 18px;
+    z-index: 100;
+  
+    display: flex;
+    justify-content: center;
+  
+    pointer-events: none; 
+  }
+  
+  .appNav__inner{
+    pointer-events: auto;
+  }
+  
+  .appNav__bar{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  
+    padding: 10px 14px;
+    border-radius: 16px;
+  
+    background: var(--nav-bg);
+    border: 1px solid var(--nav-border);
+    backdrop-filter: blur(10px);
+  
+    box-shadow: 0 14px 40px rgba(0,0,0,.45);
+  }
+  
+  .appNav__brand{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 6px;
+  }
+  
+  .appNav__dot{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #7b8cff, #5b77ff);
+    box-shadow: 0 0 10px rgba(91,119,255,.8);
+  }
+  
+  .appNav__title{
+    font-weight: 600;
+    font-size: .85rem;
+    color: var(--nav-text-strong);
+    white-space: nowrap;
+  }
+  
+  .appNav__links{
+    display: inline-flex;
+    gap: 6px;
+  }
+  
+  .appNav__link{
+    height: 32px;
+    padding: 0 12px;
+  
+    display: inline-flex;
+    align-items: center;
+  
+    border-radius: 9px;
+    font-size: .85rem;
+    font-weight: 500;
+  
+    color: var(--nav-text);
+    text-decoration: none;
+  
+    border: 1px solid transparent;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  
+  .appNav__link:hover{
+    background: var(--nav-hover);
+    color: var(--nav-text-strong);
+  }
+  
+  .appNav__link:focus-visible{
+    outline: 2px solid var(--nav-focus);
+    outline-offset: 2px;
+  }
+  
+  .appNav__link.active,
+  .appNav__link.is-active{
+    color: #fff;
+    border-color: rgba(255,255,255,.18);
+    background: linear-gradient(
+      135deg,
+      rgba(91,119,255,.35),
+      rgba(180,90,255,.25)
+    );
+  }
+  
+  @media (max-width: 560px){
+    .appNav{
+      top: 12px;
+    }
+  
+    .appNav__bar{
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }

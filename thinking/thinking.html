@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thinking Indicator Playground</title>
+
+  <link rel="stylesheet" href="./nav.css" />
+  <link rel="stylesheet" href="./thinking.css" />
+</head>
+<body>
+  <nav class="appNav">
+    <div class="appNav__inner">
+      <div class="appNav__bar">
+        <div class="appNav__brand">
+          <span class="appNav__dot" aria-hidden="true"></span>
+          <span class="appNav__title">Chat Reply Playground</span>
+        </div>
+
+        <div class="appNav__links" role="navigation" aria-label="Playgrounds">
+          <a class="appNav__link" href="/thinking/thinking.html">Thinking</a>
+          <a class="appNav__link" href="/references/index.html">References</a>
+          <a class="appNav__link" href="/attachmnts/index.html">Attachments</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="top">
+      <h1>Thinking indicator</h1>
+      <p>Test different “AI is thinking” text effects.</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <label class="label">
+          Variant
+          <select id="variant">
+            <option value="dots">Dots (ChatGPT-ish)</option>
+            <option value="shimmer">Shimmer</option>
+            <option value="shimmer-soft">Shimmer Soft</option>
+            <option value="bounce">Bounce</option>
+            <option value="typing">Typing cursor</option>
+            <option value="ellipsis">Ellipsis text</option>
+            <option value="wave">Wave letters</option>
+            <option value="fade">Soft fade</option>
+            <option value="swap">Swapping status</option>
+            <option value="pulse">Breathing</option>
+          </select>
+        </label>
+
+        <label class="label">
+          Text
+          <input id="text" type="text" value="Thinking" />
+        </label>
+
+        <button id="toggle" class="btn" type="button">Start</button>
+      </div>
+
+      <div class="preview">
+        <div class="bubble">
+          <div id="indicator" class="thinking thinking--dots" aria-live="polite">
+            <span class="thinking__text">Thinking</span>
+            <span class="thinking__dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./nav.js"></script>
+  <script src="./thinking.js"></script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+:root{
+    --bg: #0b0c10;
+    --card: #11131a;
+    --text: #e8eaf2;
+    --muted: rgba(232,234,242,.7);
+    --border: rgba(232,234,242,.12);
+    --shadow: 0 14px 40px rgba(0,0,0,.35);
+    --radius: 16px;
+    --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  }
+  
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    background: radial-gradient(1200px 600px at 20% 0%, rgba(91,119,255,.18), transparent 55%),
+                radial-gradient(900px 500px at 90% 20%, rgba(180,90,255,.14), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px;
+  }
+  
+  .wrap{
+    width: min(920px, 100%);
+    margin-top: 110px; 
+  }
+
+  .top{ margin-bottom: 14px; }
+  h1{ font-size: 1.4rem; margin:0 0 6px; }
+  p{ margin:0; color: var(--muted); }
+  
+  .panel{
+    background: rgba(17,19,26,.82);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    padding: 18px;
+    backdrop-filter: blur(8px);
+  }
+  
+  .controls{
+    display:grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    align-items:end;
+  }
+  
+  .label{
+    display:flex;
+    flex-direction:column;
+    gap: 6px;
+    font-size: .85rem;
+    color: var(--muted);
+  }
+  
+  select, input{
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.03);
+    color: var(--text);
+    padding: 0 12px;
+    outline:none;
+  }
+  
+  .btn{
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.06);
+    color: var(--text);
+    cursor:pointer;
+  }
+  .btn:hover{ background: rgba(255,255,255,.09); }
+  
+  .preview{
+    margin-top: 18px;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    display:flex;
+    justify-content:flex-start;
+  }
+  
+  .bubble{
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    min-width: 220px;
+  }
+  
+  
+  /* =========================
+     THINKING INDICATOR BASE
+  ========================= */
+  .thinking{
+    display:inline-flex;
+    align-items:center;
+    gap: 10px;
+    font-size: 0.98rem;
+    line-height: 1;
+    user-select:none;
+  }
+  
+  .thinking__text{
+    opacity: .88;
+  }
+  
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    .thinking *{
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  
+  /* =========================
+     1) DOTS 
+  ========================= */
+  .thinking--dots .thinking__dots{
+    display:inline-flex;
+    gap: 6px;
+    transform: translateY(1px);
+  }
+  
+  .thinking--dots .thinking__dots > span{
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(232,234,242,.75);
+    animation: dotPulse 1.05s infinite ease-in-out;
+  }
+  .thinking--dots .thinking__dots > span:nth-child(2){ animation-delay: .15s; }
+  .thinking--dots .thinking__dots > span:nth-child(3){ animation-delay: .30s; }
+  
+  @keyframes dotPulse{
+    0%, 80%, 100% { transform: translateY(0); opacity: .45; }
+    40% { transform: translateY(-4px); opacity: 1; }
+  }
+  
+  /* =========================
+     2) SHIMMER TEXT
+  ========================= */
+  .thinking--shimmer .thinking__text{
+    position: relative;
+    background: linear-gradient(90deg,
+      rgba(232,234,242,.45),
+      rgba(232,234,242,1),
+      rgba(232,234,242,.45)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 220% 100%;
+    animation: shimmer 1.25s linear infinite;
+  }
+  
+  .thinking--shimmer .thinking__dots{ display:none; }
+  
+  @keyframes shimmer{
+    0% { background-position: 0% 0; }
+    100% { background-position: 200% 0; }
+  }
+  
+  /* =========================
+     3) BOUNCING TEXT 
+  ========================= */
+  .thinking--bounce .thinking__text{
+    animation: bounceText 900ms ease-in-out infinite;
+  }
+  .thinking--bounce .thinking__dots{ display:none; }
+  
+  @keyframes bounceText{
+    0%, 100% { transform: translateY(0); opacity: .85; }
+    50% { transform: translateY(-3px); opacity: 1; }
+  }
+  
+  /* =========================
+     4) TYPING CURSOR
+  ========================= */
+  .thinking--typing .thinking__dots{ display:none; }
+  
+  .thinking--typing .thinking__text{
+    position: relative;
+    padding-right: 10px;
+  }
+  
+  .thinking--typing .thinking__text::after{
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 7px;
+    height: 1.05em;
+    transform: translateY(-50%);
+    border-radius: 2px;
+    background: rgba(232,234,242,.85);
+    animation: caretBlink 800ms steps(1) infinite;
+  }
+  
+  @keyframes caretBlink{
+    50% { opacity: 0; }
+  }
+  
+  /* =========================
+     RUNNING STATE
+  ========================= */
+  .thinking[data-running="false"]{
+    opacity: .55;
+  }
+  .thinking[data-running="false"] *{
+    animation-play-state: paused !important;
+  }
+
+  /* =========================
+   5) ELLIPSIS TEXT 
+========================= */
+.thinking--ellipsis .thinking__dots { display:none; }
+
+.thinking--ellipsis .thinking__text::after{
+  content: "";
+  display:inline-block;
+  width: 1.4em;    
+  text-align:left;
+  margin-left: 2px;
+  animation: ellipsis 1.1s infinite steps(4, end);
+  opacity: .85;
+}
+@keyframes ellipsis{
+  0%   { content:""; }
+  25%  { content:"."; }
+  50%  { content:".."; }
+  75%  { content:"..."; }
+  100% { content:""; }
+}
+
+/* =========================
+   6) WAVE LETTERS
+========================= */
+.thinking--wave .thinking__dots{ display:none; }
+.thinking--wave .thinking__text{ display:inline-flex; gap: 0px; }
+.thinking--wave .thinking__char{
+  display:inline-block;
+  animation: wave 1.05s ease-in-out infinite;
+}
+.thinking--wave .thinking__char:nth-child(2){ animation-delay: .06s; }
+.thinking--wave .thinking__char:nth-child(3){ animation-delay: .12s; }
+.thinking--wave .thinking__char:nth-child(4){ animation-delay: .18s; }
+.thinking--wave .thinking__char:nth-child(5){ animation-delay: .24s; }
+.thinking--wave .thinking__char:nth-child(6){ animation-delay: .30s; }
+.thinking--wave .thinking__char:nth-child(7){ animation-delay: .36s; }
+.thinking--wave .thinking__char:nth-child(8){ animation-delay: .42s; }
+.thinking--wave .thinking__char:nth-child(9){ animation-delay: .48s; }
+.thinking--wave .thinking__char:nth-child(10){ animation-delay: .54s; }
+@keyframes wave{
+  0%,100%{ transform: translateY(0); opacity:.78; }
+  50%{ transform: translateY(-4px); opacity:1; }
+}
+
+/* =========================
+   7) SOFT FADE
+========================= */
+.thinking--fade .thinking__dots{ display:none; }
+.thinking--fade .thinking__text{
+  animation: softFade 1.2s ease-in-out infinite;
+}
+@keyframes softFade{
+  0%,100%{ opacity:.55; }
+  50%{ opacity:1; }
+}
+
+/* =========================
+   10) SWAPPING STATUS WORDS
+========================= */
+.thinking--swap .thinking__dots{ display:none; }
+.thinking--swap .thinking__text{
+  animation: swapPop 950ms ease-in-out infinite;
+}
+@keyframes swapPop{
+  0%,100%{ transform: translateY(0); opacity:.75; }
+  50%{ transform: translateY(-2px); opacity:1; }
+}
+
+/* =========================
+   11) BREATHING (very calm)
+========================= */
+.thinking--pulse .thinking__dots{ display:none; }
+.thinking--pulse .thinking__text{
+  animation: breathe 1.4s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{ opacity:.6; }
+  50%{ opacity:1; }
+}
+
+/* =========================
+   SHIMMER SOFT 
+========================= */
+
+/* slower, less contrast */
+.thinking--shimmer-soft .thinking__dots{ display:none; }
+.thinking--shimmer-soft .thinking__text{
+  background: linear-gradient(90deg,
+    rgba(232,234,242,.55),
+    rgba(232,234,242,.95),
+    rgba(232,234,242,.55)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 260% 100%;
+  animation: shimmerSoft 1.6s linear infinite;
+}
+@keyframes shimmerSoft{
+  0% { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
